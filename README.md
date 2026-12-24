@@ -83,9 +83,6 @@ See [docs/validation-results.csv](docs/validation-results.csv) and the logs in [
 - Duplicate records are not checked.
 - A hotfix must be merged back into `develop` manually.
 
-## Author
-
-**Saniya Pathan**, DevOps Intern, SWYNEX Technologies
-## Author
+ ## Author
 
 **Saniya Riyaj Pathan**, DevOps Intern, SWYNEX Technologies
