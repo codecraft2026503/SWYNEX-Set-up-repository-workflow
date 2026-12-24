@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check release path
+        if: github.event_name == 'pull_request' && github.base_ref == 'main'
+        env:
+          HEAD: ${{ github.head_ref }}
+        run: |
+          case "$HEAD" in
+            develop|hotfix/*) echo "Allowed: $HEAD" ;;
+            *) echo "Only develop or hotfix/* can merge into main"; exit 1 ;;
+          esac
+      - name: Validate data
+        run: python scripts/validate.py data/practice-data.csv

@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"24 records pass, exit 0",PASS: 24 records valid (exit 0),Pass,docs/logs/T01.txt
+T02,Missing or empty input,"Fails with no data rows, exit 1",FAIL no data rows (exit 1),Pass,docs/logs/T02.txt
+T03,Constraint violation,"Negative duration rejected, exit 1",FAIL line 2: duration_seconds must be a whole number >= 0 (exit 1),Pass,docs/logs/T03.txt
+T04,Direct push to protected main,GitHub rejects the push,,Pending,

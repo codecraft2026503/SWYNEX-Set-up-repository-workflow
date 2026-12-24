@@ -1,0 +1,4 @@
+$ python scripts/validate.py data/test-empty.csv
+FAIL
+no data rows
+exit code: 1
